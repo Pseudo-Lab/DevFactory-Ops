@@ -33,3 +33,5 @@ patches:
                 env:
                   - name: ADMIN_ACCOUNT_ID
                     value: "0e6075e1-af12-4c1f-984e-fa9e93d4291e"
+                  - name: PASSWORD_LOGIN_ENABLED
+                    value: "false"
