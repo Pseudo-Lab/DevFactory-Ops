@@ -13,10 +13,10 @@ commonLabels:
 images:
   - name: ghcr.io/pseudo-lab/experiment-platform-pseudolab-frontend
     newName: ghcr.io/pseudo-lab/iterglow-frontend
-    newTag: 9d734f52fd6ecfc49ebf65560b171af9dda4ce41
+    newTag: cafef68b1a2ec1d7c86ce396f7d4e35db66837f1
   - name: ghcr.io/pseudo-lab/experiment-platform-pseudolab-backend
     newName: ghcr.io/pseudo-lab/iterglow-backend
-    newTag: 9d734f52fd6ecfc49ebf65560b171af9dda4ce41
+    newTag: cafef68b1a2ec1d7c86ce396f7d4e35db66837f1
 # Select the approved Google account by its immutable internal ID.
 patches:
   - patch: |-
