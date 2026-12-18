@@ -2,6 +2,10 @@ global:
   domain: argocd.pseudolab-devfactory.com
 
 configs:
+  secret:
+    # GitHub webhook shared secret. Only a reference: Argo CD reads the value
+    # from the argocd-github-webhook Secret unsealed from extraObjects below.
+    githubSecret: $argocd-github-webhook:secret
   cm:
     url: https://argocd.pseudolab-devfactory.com
     users.anonymous.enabled: "false"
@@ -39,3 +43,22 @@ server:
       - secretName: argocd-server-tls
         hosts:
           - argocd.pseudolab-devfactory.com
+
+# Sealed with the cluster's sealed-secrets key (strict scope: this name/namespace).
+# The webhook on Pseudo-Lab/DevFactory-Ops uses the same value to sign pushes.
+extraObjects:
+  - apiVersion: bitnami.com/v1alpha1
+    kind: SealedSecret
+    metadata:
+      name: argocd-github-webhook
+      namespace: argocd
+    spec:
+      encryptedData:
+        secret: AgB6q2Uupx8Uy0FHEF/AmrF6vKZlLVEcP1xfc0t57CXu2jtBOYES8lfSt99QMkZUqiA8alBu9JERHVwYD6ctw2p3KCH+FXZXIIYZ6czxJ56TMPdNFkL+MceRe5CEZg6zHMSV9PORHEFgwXZzlBSKY/5tyHm8widIzeaSnCzUBAnt1Sg5Yq0lspv9qkDzZ/fGUwYy+NBbU4s/chjAuuVt6fZhKwXC08G0cOe1FaT2sWXnALASIJ44uDLs0vogIhZ2AOb4PPGIW5tfkxjU+ZQgjf9Oq36J+5fVh5NNtR1l/BLwl8OjVxuR0/HcO2ZcC4LAa5BDxSXNgoF+R3p9TyOI0qkJz3ryQI8nskGA3TGz9NJZXU6jGs1y0meLVWzXOFcUPXN53mb8bHfh/mCUBFlrAkKxEwOYFW/T+DNQA/utjq+ld2fQTHIo2er03eUOUg+cEEISHNvG3wLKOpsUmYyRQs+XfZCtO+YYiIp78arXPIEgdenl+0utFw53NNvhsXc9Vp4/9vbUE2wLB7yRCpy8miMtQ4Gl8Q6dCGSR9wwVU47QYk+7RJnCTqRKve0glT5Gai6TX67ZVJDrfMOrfq7UeBvps29+qlxXg8Ey4ZgVrBrKOrofPN59tiqFAi36Tt1flk7fQhqmekkcrjuW48TC678vJhVK3vEpfMqR4xmA75VcmNsdjxdzSLu0y8sz+oZ9OP3kDZR+DDtqIb6I3chwcTpHyD5+hnPFhTgl3kW8OAquiQ/UI1M7qqN4PeOlW+tAk4q58sKTyZrNpCmKSsAP3hzc
+      template:
+        metadata:
+          name: argocd-github-webhook
+          namespace: argocd
+          labels:
+            app.kubernetes.io/part-of: argocd
+        type: Opaque
