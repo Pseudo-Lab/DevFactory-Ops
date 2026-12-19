@@ -39,4 +39,4 @@ images:
     newTag: 4d1a3f9483c36da10a0722da9c6471b4961742bc
   - name: ghcr.io/soohyunme/hackathon-platform-web
     newName: ghcr.io/soohyunme/hackathon-platform-web
-    newTag: f68e05ad05c632fb4434ba0df7da0cc26f157b4d
+    newTag: 6f0c7e7db65ccb8f83d7ebfab1fd4a244da21771
