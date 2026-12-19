@@ -36,7 +36,7 @@ labels:
 images:
   - name: ghcr.io/soohyunme/hackathon-platform-api
     newName: ghcr.io/soohyunme/hackathon-platform-api
-    newTag: bf523286b7e7c533daaef9505756a79baa8db017
+    newTag: 63eead497672d4136f0bdc58da0ec8ef018ca9a8
   - name: ghcr.io/soohyunme/hackathon-platform-web
     newName: ghcr.io/soohyunme/hackathon-platform-web
-    newTag: bf523286b7e7c533daaef9505756a79baa8db017
+    newTag: 63eead497672d4136f0bdc58da0ec8ef018ca9a8
